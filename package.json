@@ -1,0 +1,19 @@
+{
+  "name": "vultrix-monorepo",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build"
+  },
+  "devDependencies": {
+    "prisma": "^6.19.3",
+    "turbo": "latest"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.19.3"
+  }
+}

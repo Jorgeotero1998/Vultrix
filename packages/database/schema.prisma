@@ -1,0 +1,52 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String
+  org       Organization @relation(fields: [orgId], references: [id])
+  orgId     String
+}
+
+model Organization {
+  id        String   @id @default(uuid())
+  name      String
+  users     User[]
+  alerts    ThreatAlert[]
+  workflows Workflow[]
+}
+
+model ThreatAlert {
+  id          String   @id @default(uuid())
+  type        String
+  payload     Json
+  severity    String   @default("MEDIUM")
+  createdAt   DateTime @default(now())
+  orgId       String
+  org         Organization @relation(fields: [orgId], references: [id])
+}
+
+model Workflow {
+  id        String   @id @default(uuid())
+  name      String
+  config    Json
+  orgId     String
+  org       Organization @relation(fields: [orgId], references: [id])
+  logs      ExecutionLog[]
+}
+
+model ExecutionLog {
+  id          String   @id @default(uuid())
+  status      String   @default("PENDING")
+  output      Json?
+  createdAt   DateTime @default(now())
+  workflowId  String
+  workflow    Workflow @relation(fields: [workflowId], references: [id])
+}
